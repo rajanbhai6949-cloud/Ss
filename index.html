@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Rabbit Zone · Premium Cards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #0a0e1a;
+            color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(245, 176, 66, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(75, 224, 107, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(100, 80, 255, 0.03) 0%, transparent 50%);
+            animation: bgPulse 6s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes bgPulse {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.1) rotate(3deg);
+                opacity: 1;
+            }
+        }
+
+        .app {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(19, 26, 34, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 215, 0, 0.06), 0 0 80px rgba(245, 176, 66, 0.03);
+            overflow: hidden;
+            padding: 18px 16px 12px;
+            min-height: 90vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── SPLASH SCREEN (5 sec welcome) ── */
+        #splashPage {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0e1a;
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        #splashPage.active {
+            display: flex;
+        }
+        #splashPage .splash-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1a2a3a, #0d1a2a);
+            border: 3px solid rgba(245, 176, 66, 0.4);
+            box-shadow: 0 0 60px rgba(245, 176, 66, 0.15), inset 0 0 40px rgba(245, 176, 66, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            position: relative;
+            animation: splashLogoPulse 2s ease-in-out infinite;
+        }
+        @keyframes splashLogoPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 60px rgba(245, 176, 66, 0.15), inset 0 0 40px rgba(245, 176, 66, 0.05);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 100px rgba(245, 176, 66, 0.3), inset 0 0 60px rgba(245, 176, 66, 0.1);
+                transform: scale(1.03);
+            }
+        }
+        #splashPage .splash-logo .logo-text {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5b042, #f7d875, #f5b042);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-shadow: none;
+            filter: drop-shadow(0 0 20px rgba(245, 176, 66, 0.2));
+        }
+        #splashPage .splash-logo::after {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(245, 176, 66, 0.1);
+            animation: splashRing 2s ease-out infinite;
+        }
+        @keyframes splashRing {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+        #splashPage .splash-title {
+            font-size: 38px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5b042, #f7d875, #f5b042);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            text-align: center;
+            filter: drop-shadow(0 0 30px rgba(245, 176, 66, 0.15));
+            animation: splashTextGlow 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes splashTextGlow {
+            0% {
+                filter: drop-shadow(0 0 20px rgba(245, 176, 66, 0.1));
+            }
+            100% {
+                filter: drop-shadow(0 0 50px rgba(245, 176, 66, 0.3));
+            }
+        }
+        #splashPage .splash-sub {
+            color: #9aaec9;
+            font-size: 16px;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            font-weight: 300;
+            opacity: 0.7;
+        }
+        #splashPage .splash-loader {
+            margin-top: 30px;
+            width: 120px;
+            height: 3px;
+            background: #1e2835;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        #splashPage .splash-loader .loader-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f5b042, #f7d875, #f5b042);
+            border-radius: 4px;
+            animation: loaderProgress 5s ease-in-out forwards;
+        }
+        @keyframes loaderProgress {
+            0% {
+                width: 0%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* ── FLOATING SUPPORT ROBOT ── */
+        .support-robot {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1a2a3a, #0d1a2a);
+            border: 2px solid rgba(75, 224, 107, 0.5);
+            box-shadow: 0 0 30px rgba(75, 224, 107, 0.25), 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(75, 224, 107, 0.05);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: robotFloat 3s ease-in-out infinite;
+            text-decoration: none;
+            color: #fff;
+        }
+        .support-robot:hover {
+            transform: scale(1.1);
+            border-color: #4be06b;
+            box-shadow: 0 0 50px rgba(75, 224, 107, 0.4), 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+        .support-robot:active {
+            transform: scale(0.92);
+        }
+        @keyframes robotFloat {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        .support-robot .robot-icon {
+            font-size: 32px;
+            color: #4be06b;
+            text-shadow: 0 0 20px rgba(75, 224, 107, 0.4);
+            position: relative;
+        }
+        .support-robot .robot-icon .fa-robot {
+            filter: drop-shadow(0 0 8px rgba(75, 224, 107, 0.3));
+        }
+        .support-robot .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(75, 224, 107, 0.3);
+            animation: ringPulse 2s ease-out infinite;
+            pointer-events: none;
+        }
+        .support-robot .pulse-ring:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        @keyframes ringPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+        .support-robot .status-dot {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 12px;
+            height: 12px;
+            background: #4be06b;
+            border-radius: 50%;
+            border: 2px solid #131a22;
+            animation: dotPulse 1.2s ease-in-out infinite;
+            box-shadow: 0 0 16px rgba(75, 224, 107, 0.6);
+        }
+        .support-robot .tooltip {
+            position: absolute;
+            bottom: 74px;
+            right: 0;
+            background: #1a2a3a;
+            color: #c7d9f0;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            white-space: nowrap;
+            border: 1px solid rgba(75, 224, 107, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+        .support-robot:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* ── LOGIN ── */
+        #loginPage .brand {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        #loginPage .brand .logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        #loginPage .brand .logo-wrap .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1a2a3a, #0d1a2a);
+            border: 2px solid rgba(245, 176, 66, 0.3);
+            box-shadow: 0 0 30px rgba(245, 176, 66, 0.1), inset 0 0 20px rgba(245, 176, 66, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        #loginPage .brand .logo-wrap .logo-icon span {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5b042, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+        #loginPage .brand h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5b042, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+        #loginPage .brand .sub {
+            color: #9aaec9;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        #loginPage .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #1e2835;
+            padding: 10px 6px;
+            border-radius: 60px;
+            margin: 12px 0 18px;
+            border: 1px solid #2d3a4a;
+        }
+        #loginPage .stats .stat-item {
+            text-align: center;
+        }
+        #loginPage .stats .stat-item .num {
+            font-weight: 700;
+            font-size: 17px;
+            color: #fff;
+        }
+        #loginPage .stats .stat-item .label {
+            font-size: 10px;
+            color: #9aaec9;
+            display: block;
+        }
+        #loginPage .stats .stat-item .stars {
+            color: #f5b042;
+            font-size: 14px;
+        }
+        #loginPage .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 16px 0 20px;
+        }
+        #loginPage .trust-badges span {
+            background: #1e2835;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            border: 1px solid #2d3a4a;
+            color: #b0c5e0;
+        }
+        #loginPage .trust-badges span i {
+            color: #f5b042;
+            margin-right: 4px;
+        }
+        #loginPage .login-form {
+            background: #1b2533;
+            border-radius: 24px;
+            padding: 20px 18px;
+            border: 1px solid #2f3d50;
+        }
+        #loginPage .login-form label {
+            display: block;
+            font-weight: 500;
+            color: #c7d9f0;
+            margin: 12px 0 4px;
+            font-size: 14px;
+        }
+        #loginPage .login-form input {
+            width: 100%;
+            background: #0f161f;
+            border: 1px solid #2d3a4a;
+            border-radius: 60px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        #loginPage .login-form input::placeholder {
+            color: #5a6f88;
+        }
+        #loginPage .login-form .recaptcha {
+            background: #0f161f;
+            border: 1px solid #2d3a4a;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #9aaec9;
+        }
+        #loginPage .login-form .recaptcha input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #f5b042;
+        }
+        #loginPage .login-form .btn-login {
+            background: #f5b042;
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #0b0e14;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b87a2a;
+            transition: 0.1s;
+            margin-top: 6px;
+        }
+        #loginPage .login-form .btn-login:active {
+            transform: scale(0.96);
+        }
+        #loginPage .login-form .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            font-size: 14px;
+        }
+        #loginPage .login-form .links a {
+            color: #8bb3f0;
+            text-decoration: none;
+            border-bottom: 1px dashed #3d5a7a;
+            cursor: pointer;
+        }
+        #loginPage .login-form .links a:hover {
+            color: #b0c5e0;
+        }
+        #loginPage .login-form .secure {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 12px;
+            color: #5a6f88;
+            border-top: 1px solid #2d3a4a;
+            padding-top: 14px;
+        }
+
+        /* ── REGISTER PAGE ── */
+        #registerPage .brand {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        #registerPage .brand .logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        #registerPage .brand .logo-wrap .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1a2a3a, #0d1a2a);
+            border: 2px solid rgba(245, 176, 66, 0.3);
+            box-shadow: 0 0 20px rgba(245, 176, 66, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        #registerPage .brand .logo-wrap .logo-icon span {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5b042, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+        #registerPage .brand h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5b042, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+        #registerPage .brand .sub {
+            color: #9aaec9;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        #registerPage .register-form {
+            background: #1b2533;
+            border-radius: 24px;
+            padding: 20px 18px;
+            border: 1px solid #2f3d50;
+        }
+        #registerPage .register-form label {
+            display: block;
+            font-weight: 500;
+            color: #c7d9f0;
+            margin: 12px 0 4px;
+            font-size: 14px;
+        }
+        #registerPage .register-form input {
+            width: 100%;
+            background: #0f161f;
+            border: 1px solid #2d3a4a;
+            border-radius: 60px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        #registerPage .register-form input::placeholder {
+            color: #5a6f88;
+        }
+        #registerPage .register-form .btn-register {
+            background: linear-gradient(135deg, #4be06b, #2aaa4a);
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #0b0e14;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1a6a2a, 0 0 30px rgba(75, 224, 107, 0.15);
+            transition: 0.1s;
+            margin-top: 6px;
+        }
+        #registerPage .register-form .btn-register:active {
+            transform: scale(0.96);
+        }
+        .back-to-login {
+            text-align: center;
+            margin-top: 14px;
+        }
+        .back-to-login a {
+            color: #8bb3f0;
+            text-decoration: none;
+            border-bottom: 1px dashed #3d5a7a;
+            cursor: pointer;
+        }
+        .back-to-login a:hover {
+            color: #b0c5e0;
+        }
+
+        /* ── TOP BAR (APP) ── */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .top-bar .left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-bar .left .logo-small {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1a2a3a, #0d1a2a);
+            border: 2px solid rgba(245, 176, 66, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .top-bar .left .logo-small span {
+            font-size: 16px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f5b042, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+        .top-bar .left h1 {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5b042, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+        .top-bar .badge {
+            background: #2a313c;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #f5b042;
+            border: 1px solid #3d4a5a;
+        }
+        .top-bar .right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .top-bar .right a {
+            color: #8bb3f0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            background: #1e2835;
+            padding: 4px 12px;
+            border-radius: 40px;
+            border: 1px solid #2d3a4a;
+            transition: 0.2s;
+        }
+        .top-bar .right a:hover {
+            background: #2a3648;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            background: #1e2835;
+            padding: 10px 6px;
+            border-radius: 60px;
+            margin-bottom: 12px;
+            border: 1px solid #2d3a4a;
+        }
+        .stats-row .stat-item {
+            text-align: center;
+        }
+        .stats-row .stat-item .num {
+            font-weight: 700;
+            font-size: 17px;
+            color: #fff;
+            transition: color 0.2s;
+        }
+        .stats-row .stat-item .num.flash-up {
+            color: #4be06b;
+        }
+        .stats-row .stat-item .num.flash-down {
+            color: #ff6b6b;
+        }
+        .stats-row .stat-item .label {
+            font-size: 10px;
+            color: #9aaec9;
+            display: block;
+            margin-top: 1px;
+        }
+        .stats-row .stat-item .stars {
+            color: #f5b042;
+            font-size: 14px;
+        }
+
+        .live-feed {
+            background: linear-gradient(145deg, #0a1a0a, #0d1f0d);
+            border: 1px solid #2a5a2a;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 30px rgba(0, 255, 100, 0.06), inset 0 0 30px rgba(0, 255, 100, 0.03);
+            position: relative;
+            overflow: hidden;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .live-feed::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 255, 100, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+            animation: feedGlow 4s ease-in-out infinite;
+        }
+        @keyframes feedGlow {
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+        .live-feed .feed-dot {
+            width: 10px;
+            height: 10px;
+            background: #4be06b;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: dotPulse 1.2s ease-in-out infinite;
+            box-shadow: 0 0 16px rgba(75, 224, 107, 0.6);
+            position: relative;
+            z-index: 2;
+        }
+        @keyframes dotPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.4);
+                opacity: 0.7;
+            }
+        }
+        .live-feed .feed-text {
+            font-size: 13px;
+            color: #8bddb0;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .live-feed .feed-text .highlight {
+            color: #f5b042;
+            font-weight: 600;
+        }
+        .live-feed .feed-text .card-type {
+            color: #8ab4ff;
+            font-weight: 600;
+        }
+        .live-feed .feed-icon {
+            color: #4be06b;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+            animation: iconPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes iconPulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .discount-banner {
+            background: linear-gradient(145deg, #2d1f0e, #1f160c);
+            border-left: 4px solid #f5b042;
+            padding: 10px 14px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #f5d78e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 30px rgba(245, 176, 66, 0.05);
+        }
+        .discount-banner i {
+            color: #f5b042;
+            font-size: 18px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: #1e2835;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #b0c5e0;
+            border: 1px solid #2d3a4a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab.active {
+            background: #f5b042;
+            color: #131a22;
+            border-color: #f5b042;
+        }
+        .tab:hover {
+            opacity: 0.8;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 12px 0 10px;
+        }
+        .section-title h3 {
+            font-weight: 600;
+            font-size: 17px;
+            color: #fff;
+        }
+        .section-title span {
+            color: #9aaec9;
+            font-size: 14px;
+            background: #1e2835;
+            padding: 2px 14px;
+            border-radius: 40px;
+        }
+
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            margin-bottom: 20px;
+        }
+
+        .card-item {
+            border-radius: 20px;
+            padding: 20px 18px 18px;
+            color: #fff;
+            position: relative;
+            transition: 0.3s;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(145deg, #1a2a6c, #0f1a3a);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+            width: 100%;
+            animation: cardGlowPulse 2s ease-in-out infinite;
+        }
+        @keyframes cardGlowPulse {
+            0%,
+            100% {
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8), 0 0 30px rgba(245, 176, 66, 0.05), 0 0 60px rgba(245, 176, 66, 0.02);
+            }
+            50% {
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8), 0 0 50px rgba(245, 176, 66, 0.15), 0 0 100px rgba(245, 176, 66, 0.05);
+            }
+        }
+        .card-item::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            left: -60%;
+            width: 220%;
+            height: 220%;
+            background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+            opacity: 0.9;
+            transform: rotate(20deg);
+            z-index: 1;
+        }
+        .card-item::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            right: -40%;
+            width: 160%;
+            height: 160%;
+            background: radial-gradient(circle at 75% 80%, rgba(255, 215, 0, 0.12) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 1;
+            animation: goldenGlow 2.5s ease-in-out infinite alternate;
+        }
+        @keyframes goldenGlow {
+            0% {
+                opacity: 0.4;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+        .card-item .card-edge-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, transparent 40%, transparent 70%, rgba(255, 215, 0, 0.04) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .card-item.visa {
+            background: linear-gradient(145deg, #1a3a7a, #0a1a3a);
+        }
+        .card-item.master {
+            background: linear-gradient(145deg, #1a2a4a, #0a1a2a);
+            border-color: #4a6a8a;
+        }
+        .card-item.gold {
+            background: linear-gradient(145deg, #3a2a0a, #1a1208);
+            border-color: #b8860b;
+        }
+        .card-item.platinum {
+            background: linear-gradient(145deg, #2a3a4a, #0a1a2a);
+            border-color: #8a9aaa;
+        }
+        .card-item.black {
+            background: linear-gradient(145deg, #1a1a1a, #050505);
+            border-color: #555;
+        }
+        .card-item .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+        .card-item .card-chip {
+            font-size: 26px;
+            color: #c9a84c;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
+        }
+        .card-item .card-network {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+        }
+        .card-item .card-number {
+            font-family: 'Courier New', monospace;
+            font-size: 19px;
+            letter-spacing: 2.5px;
+            margin: 12px 0 10px;
+            color: #fff;
+            text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+            position: relative;
+            z-index: 2;
+            word-break: break-all;
+        }
+        .card-item .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 2;
+        }
+        .card-item .card-holder {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #e0e8ff;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+        }
+        .card-item .card-expiry {
+            font-size: 12px;
+            color: #c0d0e0;
+            text-align: right;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+        .card-item .card-type-badge {
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #d0e0ff;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(6px);
+            display: inline-block;
+            margin-top: 6px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+        }
+        .card-item .card-price {
+            font-weight: 700;
+            font-size: 20px;
+            color: #f5b042;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 20px rgba(245, 176, 66, 0.15);
+        }
+        .flag {
+            font-size: 16px;
+            margin-right: 4px;
+        }
+
+        .buy-btn-wrapper {
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+        }
+        .btn-buy-card {
+            background: linear-gradient(135deg, #f5b042, #e69a2e);
+            border: none;
+            padding: 12px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0b0e14;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b87a2a, 0 0 30px rgba(245, 176, 66, 0.15);
+            transition: 0.1s;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-buy-card i.fa-shopping-cart {
+            font-size: 18px;
+            color: #0b0e14;
+        }
+        .btn-buy-card:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 0 #b87a2a;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 4px;
+            border-top: 1px solid #25303f;
+            margin-top: 8px;
+        }
+        .nav-item {
+            color: #7b8fa8;
+            font-size: 12px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+        .nav-item i {
+            font-size: 18px;
+        }
+        .nav-item.active {
+            color: #f5b042;
+            background: #1e2835;
+        }
+        .nav-item:hover {
+            color: #f5b042;
+        }
+        .made-with {
+            text-align: center;
+            color: #3b4b5e;
+            font-size: 11px;
+            margin-top: 12px;
+            border-top: 1px solid #1e2835;
+            padding-top: 12px;
+        }
+
+        .order-item {
+            background: #1b2533;
+            border-radius: 20px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            border-left: 4px solid #f5b042;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid #2f3d50;
+        }
+        .order-item .order-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+        .order-item .order-title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .order-item .order-status {
+            font-size: 13px;
+            background: #2a3648;
+            padding: 2px 14px;
+            border-radius: 40px;
+            color: #b0c5e0;
+            display: inline-block;
+            width: fit-content;
+        }
+        .order-item .order-status.approved {
+            background: #1f4d3a;
+            color: #8bddb0;
+        }
+        .order-item .order-price {
+            font-weight: 700;
+            color: #f5b042;
+            font-size: 18px;
+        }
+        .order-detail-link {
+            color: #8bb3f0;
+            font-size: 13px;
+            text-decoration: none;
+            border-bottom: 1px dashed #3d5a7a;
+            margin-top: 2px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .back-home-btn {
+            background: #1e2835;
+            border: 1px solid #2d3a4a;
+            color: #b0c5e0;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 16px 0 8px;
+            display: inline-block;
+        }
+        .back-home-btn:hover {
+            background: #2a3648;
+        }
+
+        .profile-card {
+            background: #1b2533;
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin-bottom: 20px;
+            border: 1px solid #2f3d50;
+        }
+        .profile-name {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .profile-detail {
+            color: #9aaec9;
+            font-size: 14px;
+            margin: 4px 0 10px;
+        }
+        .profile-badge {
+            background: #f5b04220;
+            border: 1px solid #f5b04240;
+            padding: 4px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #f5b042;
+        }
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 16px 0;
+        }
+        .menu-item {
+            background: #1e2835;
+            padding: 14px 18px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #2d3a4a;
+            color: #e8edf5;
+            font-weight: 500;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .menu-item i {
+            width: 24px;
+            color: #f5b042;
+        }
+        .menu-item.logout {
+            color: #f58a7a;
+            border-color: #5a2e2e;
+        }
+        .menu-item.logout i {
+            color: #f58a7a;
+        }
+        .menu-item:hover {
+            background: #2a3648;
+        }
+
+        #supportPage {
+            text-align: center;
+            padding: 20px 10px;
+        }
+        #supportPage .support-icon {
+            font-size: 60px;
+            color: #f5b042;
+            margin-bottom: 12px;
+        }
+        #supportPage h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        #supportPage p {
+            color: #9aaec9;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        #supportPage a {
+            color: #4fa3f0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .card-preview-box {
+            background: #1b2533;
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin-bottom: 18px;
+            border: 1px solid #2f3d50;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+        }
+        .card-preview-box .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+        }
+        .card-preview-box .label {
+            color: #9aaec9;
+            font-size: 14px;
+        }
+        .card-preview-box .value {
+            font-weight: 600;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+        .card-preview-box .price-lg {
+            font-size: 26px;
+            font-weight: 700;
+            color: #f5b042;
+        }
+        .card-preview-box .divider {
+            border-top: 1px solid #2d3a4a;
+            margin: 16px 0;
+        }
+        .card-preview-box .status-badge {
+            color: #6bdb8b;
+            background: #1f4d3a;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            display: inline-block;
+        }
+        .btn-pay-now {
+            background: linear-gradient(135deg, #f5b042, #e69a2e);
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #0b0e14;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b87a2a, 0 0 30px rgba(245, 176, 66, 0.15);
+            transition: 0.1s;
+            margin: 14px 0 10px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-pay-now i.fa-shopping-cart {
+            font-size: 20px;
+        }
+        .btn-pay-now:active {
+            transform: scale(0.96);
+        }
+        .telegram-ask {
+            text-align: center;
+            margin: 8px 0 4px;
+            font-size: 14px;
+        }
+        .telegram-ask a {
+            color: #4fa3f0;
+            text-decoration: none;
+            font-weight: 600;
+            background: #1a2a3a;
+            padding: 6px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 1px solid #2d4a6a;
+            transition: 0.2s;
+        }
+        .telegram-ask a i {
+            margin-right: 8px;
+        }
+        .telegram-ask a:hover {
+            background: #2a3a4a;
+            border-color: #4fa3f0;
+        }
+        .back-link {
+            color: #8bb3f0;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px dashed #3d5a7a;
+            display: inline-block;
+            margin-top: 6px;
+            cursor: pointer;
+        }
+
+        .upi-payment-box {
+            background: #1b2533;
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin: 12px 0;
+            border: 1px solid #2f3d50;
+        }
+        .timer-red {
+            background: #2a0a0a;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #ff3b3b;
+            display: inline-block;
+            border: 1px solid #5a1a1a;
+            font-size: 22px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.25), inset 0 0 30px rgba(255, 0, 0, 0.1);
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(255, 50, 50, 0.5);
+        }
+        .upi-box {
+            background: #0f161f;
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin: 14px 0;
+            border: 1px solid #2d3a4a;
+            text-align: center;
+        }
+        .upi-box .upi-id {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f5b042;
+            background: #1e2835;
+            padding: 10px 12px;
+            border-radius: 60px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            border: 1px solid #3d4a5a;
+            word-break: break-all;
+        }
+        .qr-container {
+            background: white;
+            padding: 16px;
+            border-radius: 24px;
+            display: inline-block;
+            margin: 10px auto;
+            text-align: center;
+        }
+        .qr-container canvas,
+        .qr-container img {
+            display: block;
+            margin: 0 auto;
+            width: 180px;
+            height: 180px;
+        }
+        .step-list {
+            margin: 16px 0 12px;
+            padding-left: 18px;
+            color: #c7d9f0;
+            font-size: 14px;
+        }
+        .step-list li {
+            margin-bottom: 8px;
+        }
+        .input-utr {
+            background: #0f161f;
+            border: 1px solid #2d3a4a;
+            border-radius: 60px;
+            padding: 14px 18px;
+            width: 100%;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            margin: 8px 0 12px;
+        }
+        .input-utr::placeholder {
+            color: #5a6f88;
+        }
+        .btn-submit-pay {
+            background: #2a7a4a;
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #fff;
+            transition: 0.2s;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1a4d2e;
+            letter-spacing: 0.5px;
+        }
+        .btn-submit-pay:active {
+            transform: scale(0.96);
+        }
+        .copy-btn {
+            background: #2a3648;
+            border: none;
+            color: #f5b042;
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin-top: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            background: #3a4a5a;
+        }
+
+        #failedPage {
+            text-align: center;
+            padding: 20px 10px;
+        }
+        #failedPage .failed-icon {
+            font-size: 80px;
+            color: #ff6b6b;
+            margin-bottom: 16px;
+            animation: shake 0.8s ease-in-out infinite;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-8deg);
+            }
+            75% {
+                transform: rotate(8deg);
+            }
+        }
+        #failedPage h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 8px;
+        }
+        #failedPage .sub-text {
+            color: #c7d9f0;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 320px;
+            margin: 0 auto 16px;
+        }
+        #failedPage .failed-reasons {
+            background: #1b2533;
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid #5a2a2a;
+            text-align: left;
+            margin: 12px 0 20px;
+        }
+        #failedPage .failed-reasons li {
+            color: #d0d8e8;
+            font-size: 13px;
+            padding: 5px 0;
+            border-bottom: 1px solid #2a3a3a;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #failedPage .failed-reasons li:last-child {
+            border-bottom: none;
+        }
+        #failedPage .failed-reasons li i {
+            color: #ff6b6b;
+            font-size: 14px;
+            width: 20px;
+        }
+        .btn-retry {
+            background: #f5b042;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0b0e14;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b87a2a;
+            transition: 0.1s;
+            margin-top: 10px;
+        }
+        .btn-retry:active {
+            transform: scale(0.96);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .flex-center {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SPLASH SCREEN (5 sec welcome) ===== -->
+    <div id="splashPage">
+        <div class="splash-logo">
+            <span class="logo-text">RZ</span>
+        </div>
+        <div class="splash-title">WELCOME TO RABBIT ZONE</div>
+        <div class="splash-sub">✦ Premium Virtual Cards ✦</div>
+        <div class="splash-loader">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ===== FLOATING SUPPORT ROBOT ===== -->
+    <a href="https://t.me/Jacktrustedseller" target="_blank" rel="noopener" class="support-robot" id="supportRobot">
+        <span class="pulse-ring"></span>
+        <span class="pulse-ring"></span>
+        <span class="status-dot"></span>
+        <span class="robot-icon"><i class="fas fa-robot"></i></span>
+        <span class="tooltip">🤖 @Jacktrustedseller</span>
+    </a>
+
+    <div class="app" id="app">
+
+        <!-- ============================================================ -->
+        <!-- PAGE 1: LOGIN -->
+        <!-- ============================================================ -->
+        <div class="page active" id="loginPage">
+            <div class="brand">
+                <div class="logo-wrap">
+                    <div class="logo-icon"><span>RZ</span></div>
+                    <h1>RABBIT ZONE</h1>
+                </div>
+                <div class="sub">Premium Virtual Cards — Instant Delivery</div>
+            </div>
+            <div class="stats">
+                <div class="stat-item"><span class="num">55</span><span class="label"><i class="fas fa-circle" style="color:#4be06b; font-size:9px;"></i> Online</span></div>
+                <div class="stat-item"><span class="num">50K+</span><span class="label">Happy Users</span></div>
+                <div class="stat-item"><span class="num stars"><i class="fas fa-star"></i> 4.9</span><span class="label">Rating</span></div>
+            </div>
+            <div class="trust-badges">
+                <span><i class="fas fa-bolt"></i> Instant Delivery</span>
+                <span><i class="fas fa-lock"></i> SSL Secured</span>
+                <span><i class="fas fa-star"></i> 4.9 Rated</span>
+                <span><i class="fas fa-undo-alt"></i> Money Back</span>
+            </div>
+            <div class="login-form">
+                <h3 style="margin-bottom:8px; font-weight:600;">Welcome Back</h3>
+                <p style="color:#9aaec9; font-size:14px; margin-bottom:12px;">Sign in to your account</p>
+                <label><i class="fas fa-envelope" style="margin-right:6px; color:#f5b042;"></i> Email Address</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email">
+                <label><i class="fas fa-lock" style="margin-right:6px; color:#f5b042;"></i> Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+                <div class="recaptcha">
+                    <input type="checkbox" id="recaptchaCheck" checked>
+                    <span>I'm not a robot</span>
+                    <span style="margin-left:auto; color:#5a6f88; font-size:11px;">reCAPTCHA Privacy · Terms</span>
+                </div>
+                <button class="btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> LOGIN</button>
+                <div class="links">
+                    <a id="goToRegister">New here? Create Account</a>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <div class="secure">
+                    <i class="fas fa-shield-alt"></i> 256-bit encrypted · Bank-grade security · Safe & Trusted
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:14px; color:#3b4b5e; font-size:12px;">Made with Replit</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 2: REGISTER -->
+        <!-- ============================================================ -->
+        <div class="page" id="registerPage">
+            <div class="brand">
+                <div class="logo-wrap">
+                    <div class="logo-icon"><span>RZ</span></div>
+                    <h1>RABBIT ZONE</h1>
+                </div>
+                <div class="sub">Create your account</div>
+            </div>
+            <div class="register-form">
+                <label><i class="fas fa-user" style="margin-right:6px; color:#f5b042;"></i> Username</label>
+                <input type="text" id="regUsername" placeholder="Choose a username">
+
+                <label><i class="fas fa-envelope" style="margin-right:6px; color:#f5b042;"></i> Email Address</label>
+                <input type="email" id="regEmail" placeholder="Enter your email">
+
+                <label><i class="fas fa-lock" style="margin-right:6px; color:#f5b042;"></i> Password</label>
+                <input type="password" id="regPassword" placeholder="Create a password">
+
+                <button class="btn-register" id="registerBtn"><i class="fas fa-user-plus"></i> CREATE ACCOUNT</button>
+
+                <div class="back-to-login">
+                    <a id="backToLogin">← Back to Login</a>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:14px; color:#3b4b5e; font-size:12px;">Made with Replit</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 3: APP -->
+        <!-- ============================================================ -->
+        <div class="page" id="appPage">
+
+            <!-- TOP BAR -->
+            <div class="top-bar">
+                <div class="left">
+                    <div class="logo-small"><span>RZ</span></div>
+                    <h1>RABBIT ZONE</h1>
+                    <span class="badge"><i class="fas fa-bolt"></i> PREMIUM</span>
+                </div>
+                <div class="right">
+                    <a href="https://telegram.me/+g02WwNIpfgM0Mjdl" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> Channel</a>
+                    <a href="#" id="topSupportLink"><i class="fas fa-headset"></i> Support</a>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="num" id="onlineCount">74</span>
+                    <span class="label"><i class="fas fa-circle" style="color:#4be06b; font-size:9px;"></i> Online</span>
+                </div>
+                <div class="stat-item"><span class="num">50K+</span><span class="label">Happy Users</span></div>
+                <div class="stat-item"><span class="num stars"><i class="fas fa-star"></i> 4.9</span><span class="label">Rating</span></div>
+            </div>
+
+            <!-- LIVE FEED -->
+            <div class="live-feed" id="liveFeed">
+                <span class="feed-dot"></span>
+                <span class="feed-icon"><i class="fas fa-shopping-cart"></i></span>
+                <span class="feed-text" id="feedText">
+                    <span class="highlight">J****n v****v</span> purchased <span class="card-type">MasterCard Gold</span>
+                </span>
+            </div>
+
+            <!-- DISCOUNT -->
+            <div class="discount-banner">
+                <i class="fas fa-tag"></i> Limited time offer! 46% off all cards today!
+            </div>
+
+            <!-- TABS -->
+            <div class="tabs" id="tabContainer">
+                <span class="tab active" data-tab="all">All Cards</span>
+                <span class="tab" data-tab="visa">VISA CARDS</span>
+                <span class="tab" data-tab="master">MasterCard</span>
+                <span class="tab" data-tab="premium">Premium Cards</span>
+            </div>
+
+            <!-- HOME CONTENT -->
+            <div id="homeContent">
+                <div class="section-title">
+                    <h3 id="categoryTitle">Available Cards</h3>
+                    <span id="cardCount">40 cards</span>
+                </div>
+                <div class="card-list" id="cardList"></div>
+            </div>
+
+            <!-- ORDERS -->
+            <div id="ordersPage" class="hidden">
+                <h3 style="margin:6px 0 16px;"><i class="fas fa-box"></i> My Orders</h3>
+                <div id="ordersContainer">
+                    <div class="order-item">
+                        <div class="order-info">
+                            <div class="order-title"><i class="fas fa-credit-card" style="color:#f5b042;"></i> VISA Platinum Card</div>
+                            <div><span class="order-status approved">Approved</span> 4111 **** **** 1111</div>
+                            <div style="font-size:13px; color:#9aaec9;">Ordered: 12 Jul 2026</div>
+                            <span class="order-detail-link">View Card Details</span>
+                        </div>
+                        <div class="order-price">₱1499</div>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-info">
+                            <div class="order-title"><i class="fas fa-credit-card" style="color:#f5b042;"></i> MasterCard Gold</div>
+                            <div><span class="order-status">Pending</span> **** **** **** **** ****</div>
+                            <div style="font-size:13px; color:#9aaec9;">Ordered: 14 Jul 2026</div>
+                            <div style="font-size:12px; color:#7b8fa8;">Card details will appear after admin approval</div>
+                        </div>
+                        <div class="order-price">₱999</div>
+                    </div>
+                </div>
+                <button class="back-home-btn" id="backFromOrders"><i class="fas fa-arrow-left"></i> Back to Home</button>
+            </div>
+
+            <!-- ACCOUNT -->
+            <div id="accountPage" class="hidden">
+                <div class="profile-card">
+                    <div class="profile-name" id="displayName">User</div>
+                    <div class="profile-detail"><i class="fas fa-envelope" style="margin-right:8px; color:#f5b042;"></i> <span id="displayEmail">user@rabbitzone.com</span></div>
+                    <span class="profile-badge"><i class="fas fa-crown"></i> VIP Member</span>
+                    <div class="menu-grid">
+                        <div class="menu-item" id="ordersMenu"><i class="fas fa-shopping-bag"></i> My Orders <span style="margin-left:auto; color:#9aaec9;">›</span></div>
+                        <div class="menu-item"><i class="fas fa-history"></i> Deposit History <span style="margin-left:auto; color:#9aaec9;">›</span></div>
+                        <div class="menu-item" id="supportMenu"><i class="fab fa-telegram"></i> Support <span style="margin-left:auto; color:#9aaec9;">›</span></div>
+                        <div class="menu-item" id="telegramChannel"><i class="fab fa-telegram-plane"></i> Telegram Channel <span style="margin-left:auto; color:#9aaec9;">›</span></div>
+                        <div class="menu-item logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUPPORT -->
+            <div id="supportPage" class="hidden">
+                <div class="support-icon"><i class="fab fa-telegram"></i></div>
+                <h3>Support</h3>
+                <p>For any queries, reach out to us on Telegram:</p>
+                <p><a href="https://t.me/Jacktrustedseller" target="_blank">@Jacktrustedseller</a></p>
+                <p style="margin-top:20px;">Or join our channel:</p>
+                <p><a href="https://telegram.me/+g02WwNIpfgM0Mjdl" target="_blank">Rabbit Zone Updates</a></p>
+                <button class="back-home-btn" id="backFromSupport"><i class="fas fa-arrow-left"></i> Back to Home</button>
+            </div>
+
+            <!-- BOTTOM NAV -->
+            <div class="bottom-nav">
+                <div class="nav-item active" data-page="home"><i class="fas fa-home"></i> Home</div>
+                <div class="nav-item" data-page="orders"><i class="fas fa-box"></i> Orders</div>
+                <div class="nav-item" data-page="account"><i class="fas fa-user"></i> Account</div>
+                <div class="nav-item" data-page="support"><i class="fas fa-headset"></i> Support</div>
+            </div>
+
+            <div class="made-with">Made with Replit <i class="fas fa-heart" style="color:#f5b042;"></i></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 4: PREVIEW -->
+        <!-- ============================================================ -->
+        <div class="page" id="previewPage">
+            <div class="top-bar" style="margin-bottom:12px;">
+                <div class="left">
+                    <div class="logo-small" style="width:30px;height:30px;"><span style="font-size:13px;">RZ</span></div>
+                    <h1 style="font-size:18px;">RABBIT ZONE</h1>
+                </div>
+                <div class="right">
+                    <span class="badge">PREVIEW</span>
+                </div>
+            </div>
+            <div class="card-preview-box" id="previewCardBox">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:20px; font-weight:700;" id="previewCardType">VISA BASIC</span>
+                    <span style="font-size:13px; background:#2a3648; padding:4px 14px; border-radius:40px;">Premium Virtual</span>
+                </div>
+                <div class="row" style="margin-top:12px;">
+                    <span class="label">CARD HOLDER</span>
+                    <span class="value" id="previewHolder">J****n W****n</span>
+                </div>
+                <div class="row">
+                    <span class="label">EXPIRES</span>
+                    <span class="value" id="previewExpiry">**/****</span>
+                </div>
+                <div class="row">
+                    <span class="label">CVV</span>
+                    <span class="value">****</span>
+                </div>
+                <div class="divider"></div>
+                <div class="row">
+                    <span class="label">Card Type</span>
+                    <span class="value" id="previewType">VISA BASIC</span>
+                </div>
+                <div class="row">
+                    <span class="label">Card Number</span>
+                    <span class="value" id="previewNumber">**** **** **** **** ****</span>
+                </div>
+                <div class="row">
+                    <span class="label">Status</span>
+                    <span class="status-badge"><i class="fas fa-check-circle"></i> Available</span>
+                </div>
+                <div class="divider"></div>
+                <div class="row">
+                    <span class="label">Price</span>
+                    <span class="price-lg" id="previewPrice">₦649</span>
+                </div>
+                <div style="font-size:13px; color:#7b8fa8; margin-top:8px;">
+                    <i class="fas fa-lock" style="margin-right:6px;"></i> Full card details will be revealed after payment verification
+                </div>
+            </div>
+            <button class="btn-pay-now" id="payNowBtn">
+                <i class="fas fa-shopping-cart"></i> PAY NOW - <span id="payNowPrice">₦649</span>
+            </button>
+            <div class="telegram-ask">
+                <a href="https://t.me/Jacktrustedseller" target="_blank" rel="noopener">
+                    <i class="fab fa-telegram"></i> Ask on Telegram before buying
+                </a>
+            </div>
+            <div style="margin-top:6px;">
+                <span class="back-link" id="backFromPreview"><i class="fas fa-arrow-left"></i> Back to Card's page</span>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 5: UPI -->
+        <!-- ============================================================ -->
+        <div class="page" id="upiPage">
+            <div class="top-bar" style="margin-bottom:12px;">
+                <div class="left">
+                    <div class="logo-small" style="width:30px;height:30px;"><span style="font-size:13px;">RZ</span></div>
+                    <h1 style="font-size:18px;">RABBIT ZONE</h1>
+                </div>
+                <div class="right">
+                    <span class="badge">PAYMENT</span>
+                </div>
+            </div>
+            <div class="upi-payment-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                    <span style="font-weight:600; font-size:18px;" id="upiCardTitle">VISA BASIC</span>
+                    <span style="color:#ff3b3b; font-size:14px;">Complete payment within time</span>
+                </div>
+                <div class="row" style="margin:12px 0;">
+                    <span class="label">Time Left</span>
+                    <span class="timer-red" id="timerDisplay">05:00</span>
+                </div>
+                <div class="row">
+                    <span class="label">Amount to Pay</span>
+                    <span style="font-weight:700; font-size:22px; color:#f5b042;" id="upiAmount">₹649</span>
+                </div>
+                <div class="upi-box">
+                    <div style="font-weight:600; margin-bottom:10px;">Scan QR Code to Pay</div>
+                    <div class="flex-center">
+                        <div class="qr-container" id="qrContainer"></div>
+                    </div>
+                    <div style="margin:12px 0 6px; font-size:14px; color:#9aaec9;">Copy UPI ID:</div>
+                    <div class="upi-id" id="upiIdDisplay">Q505080343@ybl</div>
+                    <button class="copy-btn" id="copyUpiBtn"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+                <ol class="step-list">
+                    <li>Open any UPI app (GPay, PhonePe, Paytm)</li>
+                    <li>Send <strong id="upiStepAmount">₹649</strong> to the UPI ID above</li>
+                    <li>Copy the UTR / Transaction ID</li>
+                    <li>Paste it below and submit</li>
+                </ol>
+                <div style="margin-top:8px;">
+                    <label style="font-weight:500; color:#c7d9f0;">UTR / Transaction ID *</label>
+                    <input class="input-utr" id="utrInput" placeholder="Enter 12-digit UTR number" maxlength="20">
+                </div>
+                <button class="btn-submit-pay" id="submitUtrBtn"><i class="fas fa-check-circle"></i> PAYMENT DONE – SUBMIT UTR</button>
+                <div style="margin-top:10px; font-size:12px; color:#5a6f88; text-align:center;">Made with Replit</div>
+                <div style="margin-top:6px;">
+                    <span class="back-link" id="backFromUpi"><i class="fas fa-arrow-left"></i> Back</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 6: FAILED -->
+        <!-- ============================================================ -->
+        <div class="page" id="failedPage">
+            <div style="text-align:center; padding:20px 10px;">
+                <div class="failed-icon"><i class="fas fa-times-circle"></i></div>
+                <h2>⚠️ Payment Failed</h2>
+                <p class="sub-text">
+                    We encountered an issue while processing your payment.<br>
+                    Please review the details below and try again.
+                </p>
+                <div class="failed-reasons">
+                    <ul style="list-style:none; padding:0;">
+                        <li><i class="fas fa-exclamation-triangle"></i> UTR number is invalid or already used</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Transaction timeout — payment took too long</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Insufficient funds in your UPI account</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> UPI ID does not exist or is inactive</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Bank server is temporarily unavailable</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Incorrect UPI PIN entered during transaction</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Transaction limit exceeded for this UPI ID</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Merchant UPI ID is currently blocked</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Network connectivity issue during payment</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> UTR number does not match the transaction</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Payment gateway encountered an error</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Transaction declined by your bank</li>
+                    </ul>
+                </div>
+                <button class="btn-retry" id="retryBtn"><i class="fas fa-redo"></i> Retry Payment</button>
+                <div style="margin-top:16px;">
+                    <span class="back-link" id="backFromFailed"><i class="fas fa-arrow-left"></i> Back to Home</span>
+                </div>
+                <div style="margin-top:20px; color:#3b4b5e; font-size:12px;">Made with Replit ❤️</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ─── STATE ───
+            let loggedIn = false;
+            let userEmail = '';
+            let userName = '';
+            let selectedCard = null;
+            let timerInterval = null;
+            let secondsLeft = 5 * 60;
+            let feedInterval = null;
+            let onlineInterval = null;
+            let onlineCount = 74;
+            let splashTimer = null;
+
+            // ─── DOM REFS ───
+            const splashPage = document.getElementById('splashPage');
+            const loginPage = document.getElementById('loginPage');
+            const registerPage = document.getElementById('registerPage');
+            const appPage = document.getElementById('appPage');
+            const previewPage = document.getElementById('previewPage');
+            const upiPage = document.getElementById('upiPage');
+            const failedPage = document.getElementById('failedPage');
+
+            const loginBtn = document.getElementById('loginBtn');
+            const loginEmail = document.getElementById('loginEmail');
+            const loginPassword = document.getElementById('loginPassword');
+            const recaptchaCheck = document.getElementById('recaptchaCheck');
+            const goToRegister = document.getElementById('goToRegister');
+            const backToLogin = document.getElementById('backToLogin');
+
+            const regUsername = document.getElementById('regUsername');
+            const regEmail = document.getElementById('regEmail');
+            const regPassword = document.getElementById('regPassword');
+            const registerBtn = document.getElementById('registerBtn');
+
+            const displayEmail = document.getElementById('displayEmail');
+            const displayName = document.getElementById('displayName');
+            const onlineCountEl = document.getElementById('onlineCount');
+
+            const logoutBtn = document.getElementById('logoutBtn');
+            const telegramChannel = document.getElementById('telegramChannel');
+            const ordersMenu = document.getElementById('ordersMenu');
+            const supportMenu = document.getElementById('supportMenu');
+            const topSupportLink = document.getElementById('topSupportLink');
+
+            const homeContent = document.getElementById('homeContent');
+            const ordersPage = document.getElementById('ordersPage');
+            const accountPage = document.getElementById('accountPage');
+            const supportPage = document.getElementById('supportPage');
+            const backFromOrders = document.getElementById('backFromOrders');
+            const backFromSupport = document.getElementById('backFromSupport');
+            const backFromPreview = document.getElementById('backFromPreview');
+            const backFromUpi = document.getElementById('backFromUpi');
+            const backFromFailed = document.getElementById('backFromFailed');
+            const retryBtn = document.getElementById('retryBtn');
+
+            const navItems = document.querySelectorAll('.nav-item');
+            const cardList = document.getElementById('cardList');
+            const feedText = document.getElementById('feedText');
+
+            // Preview
+            const previewCardType = document.getElementById('previewCardType');
+            const previewHolder = document.getElementById('previewHolder');
+            const previewExpiry = document.getElementById('previewExpiry');
+            const previewType = document.getElementById('previewType');
+            const previewNumber = document.getElementById('previewNumber');
+            const previewPrice = document.getElementById('previewPrice');
+            const payNowPrice = document.getElementById('payNowPrice');
+            const payNowBtn = document.getElementById('payNowBtn');
+
+            // UPI
+            const upiCardTitle = document.getElementById('upiCardTitle');
+            const upiAmount = document.getElementById('upiAmount');
+            const upiStepAmount = document.getElementById('upiStepAmount');
+            const timerDisplay = document.getElementById('timerDisplay');
+            const qrContainer = document.getElementById('qrContainer');
+            const upiIdDisplay = document.getElementById('upiIdDisplay');
+            const copyUpiBtn = document.getElementById('copyUpiBtn');
+            const utrInput = document.getElementById('utrInput');
+            const submitUtrBtn = document.getElementById('submitUtrBtn');
+
+            // ─── SPLASH: show on load, auto-redirect after 5 sec ───
+            function showSplash() {
+                splashPage.classList.add('active');
+                // Hide login page initially
+                loginPage.classList.remove('active');
+                registerPage.classList.remove('active');
+                appPage.classList.remove('active');
+                previewPage.classList.remove('active');
+                upiPage.classList.remove('active');
+                failedPage.classList.remove('active');
+
+                // Auto redirect after 5 seconds
+                if (splashTimer) clearTimeout(splashTimer);
+                splashTimer = setTimeout(function() {
+                    splashPage.classList.remove('active');
+                    loginPage.classList.add('active');
+                    splashTimer = null;
+                }, 5000);
+            }
+
+            // ─── PAGE SWITCH ───
+            function showPage(pageId) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const el = document.getElementById(pageId);
+                if (el) el.classList.add('active');
+            }
+
+            // ─── ONLINE COUNT ───
+            function updateOnlineCount() {
+                const change = Math.floor(Math.random() * 7) - 3;
+                let newCount = onlineCount + change;
+                if (newCount < 55) newCount = 55 + Math.floor(Math.random() * 5);
+                if (newCount > 89) newCount = 85 - Math.floor(Math.random() * 5);
+                onlineCount = newCount;
+                onlineCountEl.textContent = onlineCount;
+                if (change > 0) {
+                    onlineCountEl.className = 'num flash-up';
+                    setTimeout(() => { onlineCountEl.className = 'num'; }, 600);
+                } else if (change < 0) {
+                    onlineCountEl.className = 'num flash-down';
+                    setTimeout(() => { onlineCountEl.className = 'num'; }, 600);
+                }
+            }
+
+            function startOnlineFluctuation() {
+                if (onlineInterval) clearInterval(onlineInterval);
+                onlineInterval = setInterval(updateOnlineCount, Math.floor(Math.random() * 3000) + 1500);
+            }
+
+            // ─── LIVE FEED ───
+            const firstNames = ['James', 'Oliver', 'William', 'Henry', 'Thomas', 'Daniel', 'Alexander', 'Samuel', 'George',
+                'Liam', 'Noah', 'Mason', 'Logan', 'Ethan', 'Jacob', 'Michael', 'Edward', 'Arthur', 'Charles', 'Frederick'
+            ];
+            const lastNames = ['Wilson', 'Thompson', 'Brown', 'Johnson', 'Taylor', 'Anderson', 'Thomas', 'Harris', 'Clark',
+                'Lewis', 'King', 'Young', 'Scott', 'Green', 'Adams', 'Baker', 'Nelson', 'Carter', 'Mitchell', 'Roberts',
+                'Bennett', 'Stewart', 'Campbell', 'Morgan', 'Richardson', 'Parker', 'Hamilton'
+            ];
+            const cardTypes = ['VISA Platinum', 'MasterCard Gold', 'VISA Infinite', 'Premium Black', 'VISA Signature',
+                'MasterCard World', 'VISA Classic', 'Premium Infinite', 'MasterCard Titanium', 'VISA Premium'
+            ];
+
+            function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+            function generateFeedMessage() {
+                const first = getRandom(firstNames);
+                const last = getRandom(lastNames);
+                const maskedFirst = first.charAt(0) + '****' + first.slice(-1);
+                const maskedLast = last.charAt(0) + '****' + last.slice(-1);
+                const card = getRandom(cardTypes);
+                return {
+                    display: `${maskedFirst} ${maskedLast}`,
+                    card: card,
+                    full: `<span class="highlight">${maskedFirst} ${maskedLast}</span> purchased <span class="card-type">${card}</span>`
+                };
+            }
+
+            function updateFeed() {
+                const msg = generateFeedMessage();
+                feedText.innerHTML = msg.full;
+            }
+
+            // ─── CARD DATA ───
+            function maskCard() { return '**** **** **** ****'; }
+
+            const allCards = [];
+            const visaNames = [
+                'James Wilson', 'Emma Thompson', 'Oliver Smith', 'Charlotte Brown',
+                'William Davis', 'Amelia Johnson', 'Henry Taylor', 'Isabella Martinez',
+                'Thomas Anderson', 'Sophia Thomas', 'Daniel Walker', 'Mia Robinson',
+                'Alexander Harris', 'Grace Clark', 'Samuel Lewis'
+            ];
+            for (let i = 0; i < 15; i++) {
+                const base = 449 + i * 100;
+                allCards.push({
+                    holder: visaNames[i % visaNames.length],
+                    type: 'VISA',
+                    network: 'VISA',
+                    price: base,
+                    currency: '₹',
+                    category: 'visa',
+                    cardClass: 'visa',
+                    cardNumber: '**** **** **** ****',
+                    expiry: '**/****',
+                    flag: '🇬🇧'
+                });
+            }
+            const masterNames = [
+                'George Harris', 'Olivia Clark', 'Liam Walker', 'Ella Young',
+                'Noah King', 'Ava Wright', 'Mason Scott', 'Emily Green',
+                'Logan Adams', 'Charlotte Baker', 'Ethan Nelson', 'Amelia Carter',
+                'Jacob Mitchell', 'Harper Perez', 'Michael Roberts'
+            ];
+            for (let i = 0; i < 15; i++) {
+                const base = 499 + i * 200;
+                allCards.push({
+                    holder: masterNames[i % masterNames.length],
+                    type: 'MasterCard',
+                    network: 'MasterCard',
+                    price: base,
+                    currency: '₹',
+                    category: 'master',
+                    cardClass: 'master',
+                    cardNumber: '**** **** **** ****',
+                    expiry: '**/****',
+                    flag: '🇬🇧'
+                });
+            }
+            const premiumNames = [
+                'Edward Bennett', 'Victoria Stewart', 'Arthur Mitchell',
+                'Eleanor Campbell', 'Charles Morgan', 'Alice Richardson',
+                'Frederick Parker', 'Lucy Anderson', 'George Thompson', 'Diana Hamilton'
+            ];
+            for (let i = 0; i < 10; i++) {
+                const base = 1499 + i * 500;
+                let cls = '';
+                if (i % 3 === 0) cls = 'gold';
+                else if (i % 3 === 1) cls = 'platinum';
+                else cls = 'black';
+                allCards.push({
+                    holder: premiumNames[i % premiumNames.length],
+                    type: 'Premium',
+                    network: (i % 2 === 0) ? 'VISA' : 'MasterCard',
+                    price: base,
+                    currency: '₹',
+                    category: 'premium',
+                    cardClass: cls,
+                    cardNumber: '**** **** **** ****',
+                    expiry: '**/****',
+                    flag: '🇬🇧'
+                });
+            }
+
+            // ─── RENDER CARDS ───
+            function renderCards(category) {
+                let filtered = [];
+                if (category === 'all') filtered = allCards;
+                else if (category === 'visa') filtered = allCards.filter(c => c.category === 'visa');
+                else if (category === 'master') filtered = allCards.filter(c => c.category === 'master');
+                else if (category === 'premium') filtered = allCards.filter(c => c.category === 'premium');
+
+                document.getElementById('cardCount').textContent = filtered.length + ' cards';
+                cardList.innerHTML = '';
+
+                filtered.forEach((card, idx) => {
+                    const wrapper = document.createElement('div');
+                    wrapper.style.cssText = 'display:flex; flex-direction:column; gap:4px;';
+
+                    const div = document.createElement('div');
+                    div.className = `card-item ${card.cardClass || ''}`;
+                    let networkIcon = '<i class="fas fa-credit-card"></i>';
+                    if (card.network === 'VISA') networkIcon = '<i class="fab fa-cc-visa"></i>';
+                    else if (card.network === 'MasterCard') networkIcon = '<i class="fab fa-cc-mastercard"></i>';
+
+                    div.innerHTML = `
+                <div class="card-edge-glow"></div>
+                <div class="card-top">
+                  <span class="card-chip"><i class="fas fa-microchip"></i></span>
+                  <span class="card-network">${networkIcon}</span>
+                </div>
+                <div class="card-number">**** **** **** ****</div>
+                <div class="card-bottom">
+                  <span class="card-holder"><span class="flag">${card.flag}</span> ${card.holder}</span>
+                  <span class="card-expiry">**/****</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                  <span class="card-type-badge">${card.type}</span>
+                  <span style="font-size:10px; color:#8ab4ff;">${card.network}</span>
+                </div>
+                <div class="card-price">
+                  <span>${card.currency}${card.price}</span>
+                </div>
+              `;
+                    wrapper.appendChild(div);
+
+                    const btnWrap = document.createElement('div');
+                    btnWrap.className = 'buy-btn-wrapper';
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-buy-card';
+                    btn.innerHTML = '<i class="fas fa-shopping-cart"></i> BUY NOW';
+                    btn.dataset.index = idx;
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const idx2 = parseInt(this.dataset.index);
+                        const cardData = filtered[idx2];
+                        if (cardData) openPreview(cardData);
+                    });
+                    btnWrap.appendChild(btn);
+                    wrapper.appendChild(btnWrap);
+                    cardList.appendChild(wrapper);
+                });
+            }
+
+            // ─── HOME ───
+            function showHome() {
+                homeContent.classList.remove('hidden');
+                ordersPage.classList.add('hidden');
+                accountPage.classList.add('hidden');
+                supportPage.classList.add('hidden');
+                navItems.forEach(n => n.classList.remove('active'));
+                document.querySelector('.nav-item[data-page="home"]').classList.add('active');
+                renderCards(currentCategory);
+                showPage('appPage');
+                if (!feedInterval) {
+                    feedInterval = setInterval(updateFeed, 1000);
+                }
+                if (!onlineInterval) {
+                    startOnlineFluctuation();
+                }
+            }
+
+            function showOrders() {
+                homeContent.classList.add('hidden');
+                ordersPage.classList.remove('hidden');
+                accountPage.classList.add('hidden');
+                supportPage.classList.add('hidden');
+                navItems.forEach(n => n.classList.remove('active'));
+                document.querySelector('.nav-item[data-page="orders"]').classList.add('active');
+                showPage('appPage');
+                if (feedInterval) { clearInterval(feedInterval);
+                    feedInterval = null; }
+                if (onlineInterval) { clearInterval(onlineInterval);
+                    onlineInterval = null; }
+            }
+
+            function showAccount() {
+                homeContent.classList.add('hidden');
+                ordersPage.classList.add('hidden');
+                accountPage.classList.remove('hidden');
+                supportPage.classList.add('hidden');
+                navItems.forEach(n => n.classList.remove('active'));
+                document.querySelector('.nav-item[data-page="account"]').classList.add('active');
+                if (userEmail) {
+                    displayEmail.textContent = userEmail;
+                    displayName.textContent = userName || userEmail.split('@')[0] || 'User';
+                }
+                showPage('appPage');
+                if (feedInterval) { clearInterval(feedInterval);
+                    feedInterval = null; }
+                if (onlineInterval) { clearInterval(onlineInterval);
+                    onlineInterval = null; }
+            }
+
+            function showSupport() {
+                homeContent.classList.add('hidden');
+                ordersPage.classList.add('hidden');
+                accountPage.classList.add('hidden');
+                supportPage.classList.remove('hidden');
+                navItems.forEach(n => n.classList.remove('active'));
+                document.querySelector('.nav-item[data-page="support"]').classList.add('active');
+                showPage('appPage');
+                if (feedInterval) { clearInterval(feedInterval);
+                    feedInterval = null; }
+                if (onlineInterval) { clearInterval(onlineInterval);
+                    onlineInterval = null; }
+            }
+
+            // ─── TABS ───
+            let currentCategory = 'all';
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const cat = this.dataset.tab;
+                    currentCategory = cat;
+                    if (!homeContent.classList.contains('hidden')) {
+                        renderCards(cat);
+                    }
+                    navItems.forEach(n => n.classList.remove('active'));
+                    document.querySelector('.nav-item[data-page="home"]').classList.add('active');
+                    ordersPage.classList.add('hidden');
+                    accountPage.classList.add('hidden');
+                    supportPage.classList.add('hidden');
+                    homeContent.classList.remove('hidden');
+                    showPage('appPage');
+                });
+            });
+
+            // ─── NAV ───
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const page = this.dataset.page;
+                    if (page === 'home') showHome();
+                    else if (page === 'orders') showOrders();
+                    else if (page === 'account') showAccount();
+                    else if (page === 'support') showSupport();
+                });
+            });
+
+            // ─── BACK BUTTONS ───
+            backFromOrders.addEventListener('click', showHome);
+            backFromSupport.addEventListener('click', showHome);
+            backFromPreview.addEventListener('click', function() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                showHome();
+            });
+            backFromUpi.addEventListener('click', function() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                showPage('previewPage');
+            });
+            backFromFailed.addEventListener('click', function() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                showHome();
+            });
+            retryBtn.addEventListener('click', function() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                showPage('previewPage');
+            });
+
+            // ─── MENU ───
+            ordersMenu.addEventListener('click', showOrders);
+            supportMenu.addEventListener('click', showSupport);
+            telegramChannel.addEventListener('click', function() {
+                window.open('https://telegram.me/+g02WwNIpfgM0Mjdl', '_blank');
+            });
+            topSupportLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showSupport();
+            });
+
+            // ─── LOGIN ───
+            function doLogin() {
+                const email = loginEmail.value.trim();
+                const password = loginPassword.value.trim();
+                if (!email || !password) {
+                    alert('Please enter your email and password');
+                    return;
+                }
+                if (!email.includes('@') || !email.includes('.')) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+                if (!recaptchaCheck.checked) {
+                    alert('Please confirm you are not a robot');
+                    return;
+                }
+                userEmail = email;
+                userName = email.split('@')[0] || 'User';
+                loggedIn = true;
+                loginPage.classList.remove('active');
+                appPage.classList.add('active');
+                renderCards('all');
+                displayEmail.textContent = userEmail;
+                displayName.textContent = userName;
+                if (feedInterval) { clearInterval(feedInterval); }
+                feedInterval = setInterval(updateFeed, 1000);
+                startOnlineFluctuation();
+                showHome();
+            }
+
+            loginBtn.addEventListener('click', doLogin);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && loginPage.classList.contains('active')) {
+                    doLogin();
+                }
+            });
+
+            // ─── REGISTER ───
+            function doRegister() {
+                const username = regUsername.value.trim();
+                const email = regEmail.value.trim();
+                const password = regPassword.value.trim();
+
+                if (!username || !email || !password) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                if (!email.includes('@') || !email.includes('.')) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+                if (password.length < 4) {
+                    alert('Password must be at least 4 characters');
+                    return;
+                }
+
+                // Store user data
+                userName = username;
+                userEmail = email;
+                loggedIn = true;
+
+                // Show splash screen again with welcome
+                splashPage.classList.add('active');
+                // Override loader animation to be faster
+                const loaderBar = document.querySelector('.loader-bar');
+                if (loaderBar) {
+                    loaderBar.style.animation = 'none';
+                    void loaderBar.offsetWidth;
+                    loaderBar.style.animation = 'loaderProgress 5s ease-in-out forwards';
+                }
+
+                registerPage.classList.remove('active');
+
+                // After splash, go to app
+                if (splashTimer) clearTimeout(splashTimer);
+                splashTimer = setTimeout(function() {
+                    splashPage.classList.remove('active');
+                    appPage.classList.add('active');
+                    renderCards('all');
+                    displayEmail.textContent = userEmail;
+                    displayName.textContent = userName;
+                    if (feedInterval) { clearInterval(feedInterval); }
+                    feedInterval = setInterval(updateFeed, 1000);
+                    startOnlineFluctuation();
+                    showHome();
+                    splashTimer = null;
+                }, 5000);
+            }
+
+            registerBtn.addEventListener('click', doRegister);
+
+            // ─── LOGOUT ───
+            logoutBtn.addEventListener('click', function() {
+                if (confirm('Logout?')) {
+                    loggedIn = false;
+                    userEmail = '';
+                    userName = '';
+                    appPage.classList.remove('active');
+                    loginPage.classList.add('active');
+                    loginEmail.value = '';
+                    loginPassword.value = '';
+                    recaptchaCheck.checked = false;
+                    if (timerInterval) { clearInterval(timerInterval);
+                        timerInterval = null; }
+                    if (feedInterval) { clearInterval(feedInterval);
+                        feedInterval = null; }
+                    if (onlineInterval) { clearInterval(onlineInterval);
+                        onlineInterval = null; }
+                }
+            });
+
+            // ─── NAVIGATE: Login ↔ Register ───
+            goToRegister.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginPage.classList.remove('active');
+                registerPage.classList.add('active');
+            });
+
+            backToLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                registerPage.classList.remove('active');
+                loginPage.classList.add('active');
+            });
+
+            // ─── OPEN PREVIEW ───
+            function openPreview(card) {
+                selectedCard = card;
+                previewCardType.textContent = card.type;
+                const parts = card.holder.split(' ');
+                let maskedHolder = '';
+                parts.forEach((p, i) => {
+                    if (p.length > 2) {
+                        maskedHolder += p.charAt(0) + '****' + p.slice(-1);
+                    } else {
+                        maskedHolder += p;
+                    }
+                    if (i < parts.length - 1) maskedHolder += ' ';
+                });
+                previewHolder.textContent = maskedHolder;
+                previewExpiry.textContent = '**/****';
+                previewType.textContent = card.type;
+                previewNumber.textContent = '**** **** **** ****';
+                const priceStr = `${card.currency}${card.price}`;
+                previewPrice.textContent = priceStr;
+                payNowPrice.textContent = priceStr;
+                showPage('previewPage');
+                if (feedInterval) { clearInterval(feedInterval);
+                    feedInterval = null; }
+                if (onlineInterval) { clearInterval(onlineInterval);
+                    onlineInterval = null; }
+            }
+
+            // ─── PAY NOW ───
+            payNowBtn.addEventListener('click', function() {
+                if (!selectedCard) return;
+                upiCardTitle.textContent = selectedCard.type;
+                const priceStr = `${selectedCard.currency}${selectedCard.price}`;
+                upiAmount.textContent = priceStr;
+                upiStepAmount.textContent = priceStr;
+                generateQR('Q505080343@ybl', selectedCard.price);
+                startTimer();
+                showPage('upiPage');
+                if (feedInterval) { clearInterval(feedInterval);
+                    feedInterval = null; }
+                if (onlineInterval) { clearInterval(onlineInterval);
+                    onlineInterval = null; }
+            });
+
+            // ─── QR ───
+            function generateQR(upiId, amount) {
+                const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=RabbitZone&am=${amount}&cu=INR`;
+                qrContainer.innerHTML = '';
+                try {
+                    new QRCode(qrContainer, {
+                        text: upiUrl,
+                        width: 180,
+                        height: 180,
+                        colorDark: '#000000',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } catch (e) {
+                    qrContainer.innerHTML =
+                        `<div style="color:#000; padding:10px; background:#fff; border-radius:12px;">QR error</div>`;
+                }
+            }
+
+            // ─── TIMER ───
+            function startTimer() {
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                secondsLeft = 5 * 60;
+                updateTimerDisplay();
+                timerInterval = setInterval(() => {
+                    secondsLeft--;
+                    if (secondsLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        timerDisplay.textContent = '00:00';
+                        timerDisplay.style.color = '#ff0000';
+                        timerDisplay.style.textShadow = '0 0 40px rgba(255,0,0,0.8)';
+                    } else {
+                        updateTimerDisplay();
+                    }
+                }, 1000);
+            }
+
+            function updateTimerDisplay() {
+                const mins = Math.floor(secondsLeft / 60);
+                const secs = secondsLeft % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+                const intensity = 1 - (secondsLeft / (5 * 60));
+                const glow = Math.min(intensity * 2, 1);
+                timerDisplay.style.textShadow = `0 0 ${20 + glow * 30}px rgba(255,50,50,${0.3 + glow * 0.6})`;
+            }
+
+            // ─── COPY UPI ───
+            copyUpiBtn.addEventListener('click', function() {
+                const text = 'Q505080343@ybl';
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        alert('UPI ID copied: ' + text);
+                    }).catch(() => { fallbackCopy(text); });
+                } else {
+                    fallbackCopy(text);
+                }
+            });
+
+            function fallbackCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                alert('UPI ID copied: ' + text);
+            }
+
+            // ─── SUBMIT UTR → FAILED ───
+            submitUtrBtn.addEventListener('click', function() {
+                const utr = utrInput.value.trim();
+                if (!utr) {
+                    alert('Please enter the UTR / Transaction ID');
+                    return;
+                }
+                if (utr.length < 6) {
+                    alert('UTR should be at least 6 characters');
+                    return;
+                }
+                if (timerInterval) { clearInterval(timerInterval);
+                    timerInterval = null; }
+                showPage('failedPage');
+            });
+
+            // ─── INIT ───
+            // Show splash first
+            showSplash();
+
+            upiIdDisplay.textContent = 'Q505080343@ybl';
+            updateFeed();
+
+        })();
+    </script>
+
+</body>
+</html>
